@@ -23,7 +23,24 @@ function App() {
     const handleChange = (e) => setPrefersReducedMotion(e.matches);
     mediaQuery.addEventListener('change', handleChange);
     
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    // Hide Emergent badge
+    const hideBadge = () => {
+      const badge = document.getElementById('emergent-badge');
+      if (badge) {
+        badge.style.display = 'none';
+        badge.remove();
+      }
+    };
+    
+    hideBadge();
+    // Check multiple times to ensure it's hidden
+    const interval = setInterval(hideBadge, 500);
+    setTimeout(() => clearInterval(interval), 3000);
+    
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange);
+      clearInterval(interval);
+    };
   }, []);
 
   const handleCardClick = () => {
