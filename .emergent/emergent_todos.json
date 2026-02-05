@@ -1,10 +1,6 @@
 [
   {
-    "content": "Verificar compilación frontend y revisar logs de errores",
-    "status": "completed"
-  },
-  {
     "content": "Tomar screenshots y verificar funcionamiento en preview URL",
-    "status": "in_progress"
+    "status": "completed"
   }
 ]
