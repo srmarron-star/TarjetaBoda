@@ -12,7 +12,7 @@ const BGM = '/audio/romantic-wedding-music.mp3';
 
 export default function AudioTray() {
   const [open, setOpen] = useState(false);
-  const [bgmOn, setBgmOn] = useState(false);
+  const [bgmOn, setBgmOn] = useState(true); // Music ON by default
   const [volBgm, setVolBgm] = useState(60);
   const [muted, setMuted] = useState(false);
   const bgmRef = useRef(null);
@@ -22,10 +22,20 @@ export default function AudioTray() {
       src: [BGM], 
       loop: true, 
       volume: volBgm / 100,
-      html5: true
+      html5: true,
+      autoplay: false // We'll start it manually after user interaction
     });
     
+    // Try to autoplay after a short delay (respecting browser policies)
+    const autoplayTimer = setTimeout(() => {
+      if (bgmRef.current && !bgmRef.current.playing()) {
+        bgmRef.current.play();
+        setBgmOn(true);
+      }
+    }, 1000);
+    
     return () => {
+      clearTimeout(autoplayTimer);
       if (bgmRef.current) {
         bgmRef.current.unload();
       }
