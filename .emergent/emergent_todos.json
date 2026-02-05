@@ -1,15 +1,11 @@
 [
   {
-    "content": "Descargar y optimizar imágenes de la invitación a /frontend/public/images",
+    "content": "Buscar y agregar audio: música romántica de boda (BGM) y efecto de página (SFX) a /frontend/public/audio",
     "status": "completed"
   },
   {
-    "content": "Buscar y agregar audio: música romántica de boda (BGM) y efecto de página (SFX) a /frontend/public/audio",
-    "status": "in_progress"
-  },
-  {
     "content": "Crear componente Book3D con animación 3D de flip usando React Three Fiber",
-    "status": "pending"
+    "status": "in_progress"
   },
   {
     "content": "Crear componente AudioTray con controles de música y efectos de sonido",
