@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 import { Howl, Howler } from 'howler';
 import { Volume2, VolumeX, Music, Play, Pause } from 'lucide-react';
 
-const BGM = '/audio/romantic-bgm.mp3';
+const BGM = '/audio/romantic-wedding-music.mp3';
 
 export default function AudioTray() {
   const [open, setOpen] = useState(false);

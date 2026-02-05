@@ -1,19 +1,15 @@
 [
   {
-    "content": "Llamar al testing_agent_v3 para validación E2E completa",
+    "content": "Corregir problema de carga de audio (romantic-bgm.mp3 ERR_ABORTED)",
     "status": "completed"
   },
   {
-    "content": "Corregir problema de carga de audio (romantic-bgm.mp3 ERR_ABORTED)",
-    "status": "in_progress"
-  },
-  {
     "content": "Corregir error de permisos de clipboard en Share",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "content": "Implementar fallback para prefers-reduced-motion",
-    "status": "pending"
+    "status": "in_progress"
   },
   {
     "content": "Agregar meta tags para compartir en redes sociales",
