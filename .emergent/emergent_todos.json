@@ -1,7 +1,7 @@
 [
   {
     "content": "Llamar al testing_agent_v3 para validación E2E completa",
-    "status": "pending"
+    "status": "in_progress"
   },
   {
     "content": "Corregir bugs críticos reportados por testing agent",
