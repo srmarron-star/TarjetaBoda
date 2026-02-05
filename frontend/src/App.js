@@ -48,6 +48,11 @@ function App() {
     
     setIsAnimating(true);
     
+    // Start music on first interaction (browser autoplay policy)
+    if (window.startWeddingMusic) {
+      window.startWeddingMusic();
+    }
+    
     // Cycle through states: 0 -> 1 -> 2 -> 0
     setCardState((prev) => (prev + 1) % 3);
     

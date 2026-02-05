@@ -12,33 +12,45 @@ const BGM = '/audio/romantic-wedding-music.mp3';
 
 export default function AudioTray() {
   const [open, setOpen] = useState(false);
-  const [bgmOn, setBgmOn] = useState(true); // Music ON by default
+  const [bgmOn, setBgmOn] = useState(false);
   const [volBgm, setVolBgm] = useState(60);
   const [muted, setMuted] = useState(false);
   const bgmRef = useRef(null);
+  const hasStartedRef = useRef(false);
 
   useEffect(() => {
     bgmRef.current = new Howl({ 
       src: [BGM], 
       loop: true, 
       volume: volBgm / 100,
-      html5: true,
-      autoplay: false // We'll start it manually after user interaction
+      html5: true
     });
     
-    // Try to autoplay after a short delay (respecting browser policies)
-    const autoplayTimer = setTimeout(() => {
-      if (bgmRef.current && !bgmRef.current.playing()) {
-        bgmRef.current.play();
-        setBgmOn(true);
-      }
-    }, 1000);
-    
     return () => {
-      clearTimeout(autoplayTimer);
       if (bgmRef.current) {
         bgmRef.current.unload();
       }
+    };
+  }, []);
+
+  // Function to start music (called from App.js on first interaction)
+  const startMusicOnInteraction = () => {
+    if (!hasStartedRef.current && bgmRef.current && !bgmRef.current.playing()) {
+      bgmRef.current.play();
+      setBgmOn(true);
+      hasStartedRef.current = true;
+      toast.success('Música iniciada', {
+        description: '🎵 Disfruta de la invitación con música',
+        duration: 3000
+      });
+    }
+  };
+
+  // Expose the function to window so App.js can call it
+  useEffect(() => {
+    window.startWeddingMusic = startMusicOnInteraction;
+    return () => {
+      delete window.startWeddingMusic;
     };
   }, []);
 
