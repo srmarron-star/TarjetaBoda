@@ -8,7 +8,7 @@ const FRONT_IMG = '/images/imagen-frontal-a4.png';
 const BACK_IMG = '/images/imagen-trasera-a4.png';
 const SFX_PATH = '/audio/page-turn.mp3';
 
-export default function Book3D({ onFlip }) {
+function Book3DContent({ onFlip }) {
   const group = useRef();
   const [front, back] = useLoader(TextureLoader, [FRONT_IMG, BACK_IMG]);
   const [progress, setProgress] = useState(0);
@@ -65,19 +65,22 @@ export default function Book3D({ onFlip }) {
       ref={group}
       {...bind()}
       onClick={handleClick}
-      data-testid="book-mesh"
     >
-      {/* Front page (right half when closed) */}
-      <mesh position={[0.5, 0, 0]} rotation={[0, 0, 0]} data-testid="page-frontal-image">
+      {/* Front page */}
+      <mesh position={[0.5, 0, 0]} rotation={[0, 0, 0]}>
         <planeGeometry args={[1, 1.414]} />
         <meshBasicMaterial map={front} toneMapped={false} />
       </mesh>
       
-      {/* Back page (interior when opened) */}
-      <mesh position={[-0.5, 0, 0]} rotation={[0, Math.PI, 0]} data-testid="page-back-image">
+      {/* Back page */}
+      <mesh position={[-0.5, 0, 0]} rotation={[0, Math.PI, 0]}>
         <planeGeometry args={[1, 1.414]} />
         <meshBasicMaterial map={back} toneMapped={false} />
       </mesh>
     </group>
   );
+}
+
+export default function Book3D(props) {
+  return <Book3DContent {...props} />;
 }
