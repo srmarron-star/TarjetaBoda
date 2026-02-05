@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Toaster } from './components/ui/sonner';
 import { Button } from './components/ui/button';
 import { Separator } from './components/ui/separator';
@@ -14,6 +14,18 @@ const BACK_IMG = '/images/imagen-trasera-a4.png';
 function App() {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    // Check for prefers-reduced-motion
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mediaQuery.matches);
+    
+    const handleChange = (e) => setPrefersReducedMotion(e.matches);
+    mediaQuery.addEventListener('change', handleChange);
+    
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
 
   const handleCardClick = () => {
     if (isAnimating) return;
@@ -132,7 +144,7 @@ function App() {
             data-testid="book-card"
           >
             <div 
-              className="absolute inset-0 transition-transform duration-700 ease-in-out"
+              className={`absolute inset-0 ${prefersReducedMotion ? '' : 'transition-transform duration-700 ease-in-out'}`}
               style={{
                 transformStyle: 'preserve-3d',
                 transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)'
