@@ -1,18 +1,14 @@
 [
   {
-    "content": "Corregir problema de carga de audio (romantic-bgm.mp3 ERR_ABORTED)",
-    "status": "completed"
-  },
-  {
-    "content": "Corregir error de permisos de clipboard en Share",
-    "status": "completed"
-  },
-  {
     "content": "Implementar fallback para prefers-reduced-motion",
-    "status": "in_progress"
+    "status": "completed"
   },
   {
     "content": "Agregar meta tags para compartir en redes sociales",
-    "status": "pending"
+    "status": "completed"
+  },
+  {
+    "content": "Verificar que todos los bugs están corregidos con screenshots finales",
+    "status": "in_progress"
   }
 ]
