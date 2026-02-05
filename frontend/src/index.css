@@ -4,12 +4,21 @@
 
 body {
     margin: 0;
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    font-family: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
         "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
         sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+    font-family: 'Playfair Display', serif;
+}
+
+.glass-surface {
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
 code {
@@ -19,6 +28,28 @@ code {
 
 @layer base {
     :root {
+        /* Wedding Design Tokens - Rosa y Oro */
+        --paper: #FAF6F4;
+        --paper-contrast: #FFFFFF;
+        --ink: #2A2A2A;
+        --ink-soft: #4A4947;
+        --rose-50: #FFF5F7;
+        --rose-100: #FBE8ED;
+        --rose-200: #F7DDE1;
+        --rose-300: #EEC6CF;
+        --rose-500: #E3A4B4;
+        --gold-50: #FCF7E9;
+        --gold-100: #F6ECD1;
+        --gold-200: #ECD9B6;
+        --gold-300: #D7BFAE;
+        --gold-500: #C6A36A;
+        --elev-1: 0 1px 2px rgba(42, 42, 42, 0.04), 0 2px 8px rgba(42, 42, 42, 0.06);
+        --elev-2: 0 8px 24px rgba(42, 42, 42, 0.08);
+        --btn-radius: 12px;
+        --btn-shadow: 0 8px 28px rgba(198, 163, 106, 0.20);
+        --focus: 0 0 0 3px rgba(198, 163, 106, 0.3);
+        
+        /* Shadcn compatibility */
         --background: 0 0% 100%;
         --foreground: 0 0% 3.9%;
         --card: 0 0% 100%;

@@ -1,7 +1,7 @@
 [
   {
     "content": "Importar Google Fonts (Playfair Display + Figtree) y agregar variables CSS de diseño a index.css",
-    "status": "pending"
+    "status": "in_progress"
   },
   {
     "content": "Instalar dependencias necesarias: three, @react-three/fiber, @react-three/drei, @use-gesture/react, howler, framer-motion",
