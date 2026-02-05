@@ -1,27 +1,23 @@
 [
   {
-    "content": "Buscar y agregar audio: música romántica de boda (BGM) y efecto de página (SFX) a /frontend/public/audio",
+    "content": "Crear componente Book3D con animación 3D de flip usando React Three Fiber",
     "status": "completed"
   },
   {
-    "content": "Crear componente Book3D con animación 3D de flip usando React Three Fiber",
-    "status": "in_progress"
-  },
-  {
     "content": "Crear componente AudioTray con controles de música y efectos de sonido",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "content": "Crear fondo con geometría sagrada en rosa y oro",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "content": "Implementar App.js principal integrando todos los módulos con layout responsive",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "content": "Verificar compilación frontend y revisar logs de errores",
-    "status": "pending"
+    "status": "in_progress"
   },
   {
     "content": "Tomar screenshots y verificar funcionamiento en preview URL",
