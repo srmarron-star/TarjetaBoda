@@ -1,15 +1,11 @@
 [
   {
-    "content": "Instalar dependencias necesarias: three, @react-three/fiber, @react-three/drei, @use-gesture/react, howler, framer-motion",
+    "content": "Descargar y optimizar imágenes de la invitación a /frontend/public/images",
     "status": "completed"
   },
   {
-    "content": "Descargar y optimizar imágenes de la invitación a /frontend/public/images",
-    "status": "in_progress"
-  },
-  {
     "content": "Buscar y agregar audio: música romántica de boda (BGM) y efecto de página (SFX) a /frontend/public/audio",
-    "status": "pending"
+    "status": "in_progress"
   },
   {
     "content": "Crear componente Book3D con animación 3D de flip usando React Three Fiber",
