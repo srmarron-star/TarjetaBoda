@@ -58,10 +58,40 @@ function App() {
   };
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText(window.location.href);
-    toast.success('Enlace copiado', { 
-      description: 'El enlace se ha copiado al portapapeles' 
-    });
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(window.location.href)
+        .then(() => {
+          toast.success('Enlace copiado', { 
+            description: 'El enlace se ha copiado al portapapeles' 
+          });
+        })
+        .catch(() => {
+          // Fallback for when clipboard is not available
+          const textArea = document.createElement('textarea');
+          textArea.value = window.location.href;
+          textArea.style.position = 'fixed';
+          textArea.style.opacity = '0';
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          try {
+            document.execCommand('copy');
+            toast.success('Enlace copiado', { 
+              description: 'El enlace se ha copiado al portapapeles' 
+            });
+          } catch (err) {
+            toast.info('Enlace', {
+              description: window.location.href
+            });
+          }
+          document.body.removeChild(textArea);
+        });
+    } else {
+      toast.info('URL de la invitación', {
+        description: window.location.href,
+        duration: 5000
+      });
+    }
   };
 
   return (
