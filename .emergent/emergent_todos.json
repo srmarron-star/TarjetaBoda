@@ -1,0 +1,42 @@
+[
+  {
+    "content": "Importar Google Fonts (Playfair Display + Figtree) y agregar variables CSS de diseño a index.css",
+    "status": "pending"
+  },
+  {
+    "content": "Instalar dependencias necesarias: three, @react-three/fiber, @react-three/drei, @use-gesture/react, howler, framer-motion",
+    "status": "pending"
+  },
+  {
+    "content": "Descargar y optimizar imágenes de la invitación a /frontend/public/images",
+    "status": "pending"
+  },
+  {
+    "content": "Buscar y agregar audio: música romántica de boda (BGM) y efecto de página (SFX) a /frontend/public/audio",
+    "status": "pending"
+  },
+  {
+    "content": "Crear componente Book3D con animación 3D de flip usando React Three Fiber",
+    "status": "pending"
+  },
+  {
+    "content": "Crear componente AudioTray con controles de música y efectos de sonido",
+    "status": "pending"
+  },
+  {
+    "content": "Crear fondo con geometría sagrada en rosa y oro",
+    "status": "pending"
+  },
+  {
+    "content": "Implementar App.js principal integrando todos los módulos con layout responsive",
+    "status": "pending"
+  },
+  {
+    "content": "Verificar compilación frontend y revisar logs de errores",
+    "status": "pending"
+  },
+  {
+    "content": "Tomar screenshots y verificar funcionamiento en preview URL",
+    "status": "pending"
+  }
+]
