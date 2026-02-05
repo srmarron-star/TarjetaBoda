@@ -1,7 +1,6 @@
 import React, { Suspense, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Float, Environment, Html } from '@react-three/drei';
-import { AspectRatio } from './components/ui/aspect-ratio';
 import { Toaster } from './components/ui/sonner';
 import { Button } from './components/ui/button';
 import { Separator } from './components/ui/separator';
@@ -94,16 +93,16 @@ function App() {
             </p>
           </div>
 
-          <AspectRatio 
-            ratio={1 / 1.414} 
+          <div 
             className="relative rounded-xl overflow-hidden shadow-[var(--elev-2)] bg-white/80 backdrop-blur-sm border border-[color:var(--gold-100)]"
+            style={{ aspectRatio: '1 / 1.414' }}
           >
             <Canvas 
               dpr={[1, 2]} 
               camera={{ position: [0, 0, 2.6], fov: 45 }}
               data-testid="book-canvas"
               onClick={handleCanvasClick}
-              className="cursor-pointer"
+              className="cursor-pointer w-full h-full"
             >
               <ambientLight intensity={0.95} />
               <Environment preset="city" />
@@ -126,7 +125,7 @@ function App() {
                 background: 'radial-gradient(circle at 50% 50%, transparent 40%, rgba(250, 246, 244, 0.15) 100%)'
               }}
             />
-          </AspectRatio>
+          </div>
 
           {/* Action Buttons */}
           <div className="flex gap-3 justify-center mt-6">
