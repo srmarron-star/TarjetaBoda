@@ -133,9 +133,9 @@ function App() {
     }
   };
 
-  // Aspect ratio: A5 for states 0 and 2, A4 for state 1
-  const aspectRatio = cardState === 1 ? '1 / 1.414' : '1 / 1.414';
-  const maxWidth = cardState === 1 ? '600px' : '400px';
+  // Aspect ratio: A5 (1/1.414) for states 0 and 2, A4 horizontal (2/1.414) for state 1
+  const aspectRatio = cardState === 1 ? '2 / 1.414' : '1 / 1.414';
+  const maxWidth = cardState === 1 ? '800px' : '400px';
 
   return (
     <div className="min-h-screen bg-[color:var(--paper)] text-[color:var(--ink)] relative overflow-hidden">
@@ -177,36 +177,39 @@ function App() {
             data-testid="book-card"
           >
             {cardState === 0 && (
-              // State 0: Right half of frontal image (closed, initial state)
+              // State 0: Right half of frontal image (completely to the right)
               <img 
                 src={FRONT_IMG} 
                 alt="Invitación - Portada Derecha"
                 className="w-full h-full object-cover"
                 style={{
-                  objectPosition: '75% center'  // Show right half
+                  objectPosition: '100% center'  // Completely right
                 }}
                 data-testid="page-frontal-right"
               />
             )}
 
             {cardState === 1 && (
-              // State 1: Full back image (open state)
+              // State 1: Full back image in A4 horizontal format
               <img 
                 src={BACK_IMG} 
                 alt="Invitación - Interior"
                 className="w-full h-full object-cover"
+                style={{
+                  objectPosition: 'center center'  // Show full image
+                }}
                 data-testid="page-back-full"
               />
             )}
 
             {cardState === 2 && (
-              // State 2: Left half of frontal image (closing)
+              // State 2: Left half of frontal image (completely to the left)
               <img 
                 src={FRONT_IMG} 
                 alt="Invitación - Portada Izquierda"
                 className="w-full h-full object-cover"
                 style={{
-                  objectPosition: '25% center'  // Show left half
+                  objectPosition: '0% center'  // Completely left
                 }}
                 data-testid="page-frontal-left"
               />
