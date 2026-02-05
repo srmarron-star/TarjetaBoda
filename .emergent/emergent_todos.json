@@ -1,11 +1,11 @@
 [
   {
     "content": "Importar Google Fonts (Playfair Display + Figtree) y agregar variables CSS de diseño a index.css",
-    "status": "in_progress"
+    "status": "completed"
   },
   {
     "content": "Instalar dependencias necesarias: three, @react-three/fiber, @react-three/drei, @use-gesture/react, howler, framer-motion",
-    "status": "pending"
+    "status": "in_progress"
   },
   {
     "content": "Descargar y optimizar imágenes de la invitación a /frontend/public/images",
