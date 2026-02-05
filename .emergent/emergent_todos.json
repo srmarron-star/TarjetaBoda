@@ -1,6 +1,18 @@
 [
   {
-    "content": "Tomar screenshots y verificar funcionamiento en preview URL",
-    "status": "completed"
+    "content": "Llamar al testing_agent_v3 para validación E2E completa",
+    "status": "pending"
+  },
+  {
+    "content": "Corregir bugs críticos reportados por testing agent",
+    "status": "pending"
+  },
+  {
+    "content": "Implementar fallback para prefers-reduced-motion",
+    "status": "pending"
+  },
+  {
+    "content": "Agregar meta tags para compartir en redes sociales",
+    "status": "pending"
   }
 ]
