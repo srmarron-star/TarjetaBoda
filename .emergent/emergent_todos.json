@@ -1,14 +1,6 @@
 [
   {
-    "content": "Implementar fallback para prefers-reduced-motion",
-    "status": "completed"
-  },
-  {
-    "content": "Agregar meta tags para compartir en redes sociales",
-    "status": "completed"
-  },
-  {
     "content": "Verificar que todos los bugs están corregidos con screenshots finales",
-    "status": "in_progress"
+    "status": "completed"
   }
 ]

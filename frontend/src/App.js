@@ -12,12 +12,11 @@ const FRONT_IMG = '/images/imagen-frontal-a4.png';
 const BACK_IMG = '/images/imagen-trasera-a4.png';
 
 function App() {
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
-    // Check for prefers-reduced-motion
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     setPrefersReducedMotion(mediaQuery.matches);
     
@@ -31,7 +30,7 @@ function App() {
     if (isAnimating) return;
     
     setIsAnimating(true);
-    setIsFlipped(!isFlipped);
+    setIsOpen(!isOpen);
     
     // Play page turn sound
     try {
@@ -42,11 +41,11 @@ function App() {
       console.log('Audio error:', e);
     }
     
-    setTimeout(() => setIsAnimating(false), 800);
+    setTimeout(() => setIsAnimating(false), 1000);
   };
 
   const handleReplay = () => {
-    setIsFlipped(false);
+    setIsOpen(false);
     toast.info('Reiniciando', { description: 'Cerrando la invitación...' });
   };
 
@@ -78,7 +77,6 @@ function App() {
           });
         })
         .catch(() => {
-          // Fallback for when clipboard is not available
           const textArea = document.createElement('textarea');
           textArea.value = window.location.href;
           textArea.style.position = 'fixed';
@@ -106,6 +104,9 @@ function App() {
     }
   };
 
+  // Aspect ratio: A5 = 1/1.414, A4 = 2/1.414
+  const aspectRatio = isOpen ? '2 / 1.414' : '1 / 1.414';
+
   return (
     <div className="min-h-screen bg-[color:var(--paper)] text-[color:var(--ink)] relative overflow-hidden">
       <SacredGeometry />
@@ -127,63 +128,92 @@ function App() {
       </header>
 
       <main className="relative z-10 px-4 sm:px-6 py-6">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <div className="text-center mb-4 animate-pulse">
             <p className="text-xs sm:text-sm text-[color:var(--ink-soft)] font-medium">
-              {!isFlipped ? '👆 Toca para abrir la tarjeta' : '👆 Toca para cerrar'}
+              {!isOpen ? '👆 Toca para abrir la tarjeta' : '👆 Toca para cerrar'}
             </p>
           </div>
 
+          {/* Book Container */}
           <div 
-            className="relative rounded-xl overflow-hidden shadow-[var(--elev-2)] bg-white/80 backdrop-blur-sm border border-[color:var(--gold-100)] cursor-pointer"
+            className="relative mx-auto rounded-xl overflow-visible"
             style={{ 
-              aspectRatio: '1 / 1.414',
-              perspective: '1000px'
+              aspectRatio: aspectRatio,
+              maxWidth: isOpen ? '800px' : '400px',
+              perspective: '2000px',
+              transition: prefersReducedMotion ? 'none' : 'max-width 0.8s ease-in-out'
             }}
             onClick={handleCardClick}
             data-testid="book-card"
           >
             <div 
-              className={`absolute inset-0 ${prefersReducedMotion ? '' : 'transition-transform duration-700 ease-in-out'}`}
+              className="relative w-full h-full cursor-pointer"
               style={{
-                transformStyle: 'preserve-3d',
-                transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)'
+                transformStyle: 'preserve-3d'
               }}
             >
-              <div 
-                className="absolute inset-0"
-                style={{ backfaceVisibility: 'hidden' }}
-              >
-                <img 
-                  src={FRONT_IMG} 
-                  alt="Invitación de Boda - Frente"
-                  className="w-full h-full object-cover"
-                  data-testid="page-frontal-image"
-                />
-              </div>
-              
-              <div 
-                className="absolute inset-0"
-                style={{ 
-                  backfaceVisibility: 'hidden',
-                  transform: 'rotateY(180deg)'
-                }}
-              >
-                <img 
-                  src={BACK_IMG} 
-                  alt="Invitación de Boda - Interior"
-                  className="w-full h-full object-cover"
-                  data-testid="page-back-image"
-                />
-              </div>
+              {!isOpen ? (
+                // Closed state - A5 showing right half of frontal image
+                <div 
+                  className="absolute inset-0 rounded-xl shadow-[var(--elev-2)] overflow-hidden bg-white border border-[color:var(--gold-100)]"
+                  style={{
+                    backfaceVisibility: 'visible'
+                  }}
+                >
+                  <img 
+                    src={FRONT_IMG} 
+                    alt="Invitación de Boda"
+                    className="w-full h-full"
+                    style={{
+                      objectFit: 'cover',
+                      objectPosition: '75% center'  // Show right half
+                    }}
+                    data-testid="page-frontal-right"
+                  />
+                </div>
+              ) : (
+                // Open state - A4 format with two pages
+                <div 
+                  className="absolute inset-0 flex rounded-xl shadow-[var(--elev-2)] overflow-hidden"
+                  style={{
+                    transformStyle: 'preserve-3d'
+                  }}
+                >
+                  {/* Left page - left half of frontal */}
+                  <div 
+                    className="w-1/2 h-full bg-white border-r border-[color:var(--gold-100)]"
+                    style={{
+                      transformOrigin: 'right center',
+                      transform: 'rotateY(0deg)'
+                    }}
+                  >
+                    <img 
+                      src={FRONT_IMG} 
+                      alt="Invitación - Interior Izquierda"
+                      className="w-full h-full"
+                      style={{
+                        objectFit: 'cover',
+                        objectPosition: '25% center'  // Show left half
+                      }}
+                      data-testid="page-frontal-left"
+                    />
+                  </div>
+                  
+                  {/* Right page - full back image */}
+                  <div 
+                    className="w-1/2 h-full bg-white"
+                  >
+                    <img 
+                      src={BACK_IMG} 
+                      alt="Invitación - Interior Derecha"
+                      className="w-full h-full object-cover"
+                      data-testid="page-back"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
-
-            <div 
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background: 'radial-gradient(circle at 50% 50%, transparent 40%, rgba(250, 246, 244, 0.15) 100%)'
-              }}
-            />
           </div>
 
           <div className="flex gap-3 justify-center mt-6">
