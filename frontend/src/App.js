@@ -12,7 +12,8 @@ const FRONT_IMG = '/images/imagen-frontal-a4.png';
 const BACK_IMG = '/images/imagen-trasera-a4.png';
 
 function App() {
-  const [isOpen, setIsOpen] = useState(false);
+  // 0 = mitad derecha frontal, 1 = trasera completa, 2 = mitad izquierda frontal
+  const [cardState, setCardState] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
@@ -33,7 +34,6 @@ function App() {
     };
     
     hideBadge();
-    // Check multiple times to ensure it's hidden
     const interval = setInterval(hideBadge, 500);
     setTimeout(() => clearInterval(interval), 3000);
     
@@ -47,7 +47,9 @@ function App() {
     if (isAnimating) return;
     
     setIsAnimating(true);
-    setIsOpen(!isOpen);
+    
+    // Cycle through states: 0 -> 1 -> 2 -> 0
+    setCardState((prev) => (prev + 1) % 3);
     
     // Play page turn sound
     try {
@@ -58,12 +60,12 @@ function App() {
       console.log('Audio error:', e);
     }
     
-    setTimeout(() => setIsAnimating(false), 1000);
+    setTimeout(() => setIsAnimating(false), 800);
   };
 
   const handleReplay = () => {
-    setIsOpen(false);
-    toast.info('Reiniciando', { description: 'Cerrando la invitación...' });
+    setCardState(0);
+    toast.info('Reiniciando', { description: 'Volviendo al estado inicial...' });
   };
 
   const handleShare = async () => {
@@ -121,8 +123,19 @@ function App() {
     }
   };
 
-  // Aspect ratio: A5 = 1/1.414, A4 = 2/1.414
-  const aspectRatio = isOpen ? '2 / 1.414' : '1 / 1.414';
+  // Get instruction text based on state
+  const getInstructionText = () => {
+    switch(cardState) {
+      case 0: return '👆 Toca para abrir la tarjeta';
+      case 1: return '👆 Toca para cerrar';
+      case 2: return '👆 Toca para volver al inicio';
+      default: return '👆 Toca la tarjeta';
+    }
+  };
+
+  // Aspect ratio: A5 for states 0 and 2, A4 for state 1
+  const aspectRatio = cardState === 1 ? '1 / 1.414' : '1 / 1.414';
+  const maxWidth = cardState === 1 ? '600px' : '400px';
 
   return (
     <div className="min-h-screen bg-[color:var(--paper)] text-[color:var(--ink)] relative overflow-hidden">
@@ -148,89 +161,56 @@ function App() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-4 animate-pulse">
             <p className="text-xs sm:text-sm text-[color:var(--ink-soft)] font-medium">
-              {!isOpen ? '👆 Toca para abrir la tarjeta' : '👆 Toca para cerrar'}
+              {getInstructionText()}
             </p>
           </div>
 
-          {/* Book Container */}
+          {/* Card Container */}
           <div 
-            className="relative mx-auto rounded-xl overflow-visible"
+            className="relative mx-auto rounded-xl overflow-hidden shadow-[var(--elev-2)] bg-white border border-[color:var(--gold-100)] cursor-pointer"
             style={{ 
               aspectRatio: aspectRatio,
-              maxWidth: isOpen ? '800px' : '400px',
-              perspective: '2000px',
+              maxWidth: maxWidth,
               transition: prefersReducedMotion ? 'none' : 'max-width 0.8s ease-in-out'
             }}
             onClick={handleCardClick}
             data-testid="book-card"
           >
-            <div 
-              className="relative w-full h-full cursor-pointer"
-              style={{
-                transformStyle: 'preserve-3d'
-              }}
-            >
-              {!isOpen ? (
-                // Closed state - A5 showing right half of frontal image
-                <div 
-                  className="absolute inset-0 rounded-xl shadow-[var(--elev-2)] overflow-hidden bg-white border border-[color:var(--gold-100)]"
-                  style={{
-                    backfaceVisibility: 'visible'
-                  }}
-                >
-                  <img 
-                    src={FRONT_IMG} 
-                    alt="Invitación de Boda"
-                    className="w-full h-full"
-                    style={{
-                      objectFit: 'cover',
-                      objectPosition: '75% center'  // Show right half
-                    }}
-                    data-testid="page-frontal-right"
-                  />
-                </div>
-              ) : (
-                // Open state - A4 format with two pages
-                <div 
-                  className="absolute inset-0 flex rounded-xl shadow-[var(--elev-2)] overflow-hidden"
-                  style={{
-                    transformStyle: 'preserve-3d'
-                  }}
-                >
-                  {/* Left page - left half of frontal */}
-                  <div 
-                    className="w-1/2 h-full bg-white border-r border-[color:var(--gold-100)]"
-                    style={{
-                      transformOrigin: 'right center',
-                      transform: 'rotateY(0deg)'
-                    }}
-                  >
-                    <img 
-                      src={FRONT_IMG} 
-                      alt="Invitación - Interior Izquierda"
-                      className="w-full h-full"
-                      style={{
-                        objectFit: 'cover',
-                        objectPosition: '25% center'  // Show left half
-                      }}
-                      data-testid="page-frontal-left"
-                    />
-                  </div>
-                  
-                  {/* Right page - full back image */}
-                  <div 
-                    className="w-1/2 h-full bg-white"
-                  >
-                    <img 
-                      src={BACK_IMG} 
-                      alt="Invitación - Interior Derecha"
-                      className="w-full h-full object-cover"
-                      data-testid="page-back"
-                    />
-                  </div>
-                </div>
-              )}
-            </div>
+            {cardState === 0 && (
+              // State 0: Right half of frontal image (closed, initial state)
+              <img 
+                src={FRONT_IMG} 
+                alt="Invitación - Portada Derecha"
+                className="w-full h-full object-cover"
+                style={{
+                  objectPosition: '75% center'  // Show right half
+                }}
+                data-testid="page-frontal-right"
+              />
+            )}
+
+            {cardState === 1 && (
+              // State 1: Full back image (open state)
+              <img 
+                src={BACK_IMG} 
+                alt="Invitación - Interior"
+                className="w-full h-full object-cover"
+                data-testid="page-back-full"
+              />
+            )}
+
+            {cardState === 2 && (
+              // State 2: Left half of frontal image (closing)
+              <img 
+                src={FRONT_IMG} 
+                alt="Invitación - Portada Izquierda"
+                className="w-full h-full object-cover"
+                style={{
+                  objectPosition: '25% center'  // Show left half
+                }}
+                data-testid="page-frontal-left"
+              />
+            )}
           </div>
 
           <div className="flex gap-3 justify-center mt-6">
